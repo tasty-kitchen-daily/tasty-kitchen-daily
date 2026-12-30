@@ -1,0 +1,19 @@
+name: Restore index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git show 62c522f:tasty-kitchen-daily.html > index.html
+          rm .github/workflows/rename.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Restore site as index.html"
+          git push
